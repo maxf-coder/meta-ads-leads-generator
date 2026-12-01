@@ -23,6 +23,8 @@ DATA_DIR = ROOT_DIR / os.getenv("DATA_DIR", "data")
 RAW_DATA_FILE = DATA_DIR / os.getenv("RAW_DATA_FILE", "raw_data.csv")
 CLEAN_DATA_FILE = DATA_DIR / os.getenv("CLEAN_DATA_FILE", "clean_data.csv")
 PAGES_FILE = DATA_DIR / os.getenv("PAGES_FILE", "pages.csv")
+URLS_FILE = DATA_DIR / os.getenv("URLS_FILE", "urls.txt")
+TODO_FILE = DATA_DIR / os.getenv("TODO_FILE", "todo.csv")
 
 # utf-8-sig keeps Excel happy with non-ASCII text; pandas reads it back fine.
 CSV_ENCODING = "utf-8-sig"
@@ -34,6 +36,9 @@ CSV_ENCODING = "utf-8-sig"
 
 CARDS_COUNT = int(os.getenv("CARDS_COUNT", "6"))
 EXTRA_LINKS_COUNT = int(os.getenv("EXTRA_LINKS_COUNT", "3"))
+
+# Pages with more likes than this are skipped by the shortlist.
+LIKES_THRESHOLD = int(os.getenv("LIKES_THRESHOLD", "20000"))
 
 
 # ---------------------------------------------------------------------------

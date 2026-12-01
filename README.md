@@ -15,7 +15,8 @@ export and summarise it per advertiser page.
    ├─ scraping.py        # raw_data.csv   (Apify -> data)
    ├─ processing.py      # clean_data.csv (column trimming)
    ├─ dedup.py           # pages.csv      (one row per page)
-   └─ main.py            # runs all three
+   ├─ select.py          # urls.txt + todo.csv (pages without a website)
+   └─ main.py            # runs all of them
 ```
 
 ## Setup
@@ -28,7 +29,7 @@ uv sync
 ## Run
 
 ```bash
-uv run python -m src.main              # scrape -> clean -> pages
+uv run python -m src.main              # scrape -> clean -> pages -> shortlist
 uv run python -m src.main --skip-scrape  # reuse data/raw_data.csv
 ```
 

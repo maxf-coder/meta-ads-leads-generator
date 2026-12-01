@@ -16,4 +16,5 @@ wheels/
 
 # Data files (generated, plus local exports)
 data/*.csv
+data/*.txt
 !data/.gitkeep

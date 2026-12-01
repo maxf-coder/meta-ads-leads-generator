@@ -5,6 +5,7 @@ import argparse
 from src.dedup import deduplicate
 from src.processing import process
 from src.scraping import scrape
+from src.select import select_pages
 
 
 def main() -> None:
@@ -25,6 +26,10 @@ def main() -> None:
 
     print(f"Cleaned data written to {process()}")
     print(f"Page summary written to {deduplicate()}")
+
+    urls_file, todo_file = select_pages()
+    print(f"Shortlist URLs written to {urls_file}")
+    print(f"Shortlist written to {todo_file}")
 
 
 if __name__ == "__main__":
