@@ -56,8 +56,8 @@ ADS_INPUT = {
     "isDetailsPerAd": _flag("APIFY_IS_DETAILS_PER_AD"),
     "activeStatus": _env("APIFY_ACTIVE_STATUS"),
     "sorting": _env("APIFY_SORTING"),
-    "onlyAdsNewerThan": _env("APIFY_ONLY_ADS_NEWER_THAN"),
-    "onlyAdsOlderThan": _env("APIFY_ONLY_ADS_OLDER_THAN"),
+    "onlyAdsNewerThan": _env("APIFY_ONLY_ADS_NEWER_THAN") or None,
+    "onlyAdsOlderThan": _env("APIFY_ONLY_ADS_OLDER_THAN") or None,
     "enrichWithEcommerceData": _flag("APIFY_ENRICH_WITH_ECOMMERCE_DATA"),
     "resultsLimit": int(_env("APIFY_RESULTS_LIMIT") or 0) or None,
 }
