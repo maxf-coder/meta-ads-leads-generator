@@ -19,10 +19,13 @@ load_dotenv(ROOT_DIR / ".env")
 # Paths
 # ---------------------------------------------------------------------------
 
-XLSX_DIR = ROOT_DIR / os.getenv("XLSX_DIR", "xlsx")
-RAW_DATA_FILE = XLSX_DIR / os.getenv("RAW_DATA_FILE", "raw_data.xlsx")
-CLEAN_DATA_FILE = XLSX_DIR / os.getenv("CLEAN_DATA_FILE", "clean_data.xlsx")
-PAGES_FILE = XLSX_DIR / os.getenv("PAGES_FILE", "pages.xlsx")
+DATA_DIR = ROOT_DIR / os.getenv("DATA_DIR", "data")
+RAW_DATA_FILE = DATA_DIR / os.getenv("RAW_DATA_FILE", "raw_data.csv")
+CLEAN_DATA_FILE = DATA_DIR / os.getenv("CLEAN_DATA_FILE", "clean_data.csv")
+PAGES_FILE = DATA_DIR / os.getenv("PAGES_FILE", "pages.csv")
+
+# utf-8-sig keeps Excel happy with non-ASCII text; pandas reads it back fine.
+CSV_ENCODING = "utf-8-sig"
 
 
 # ---------------------------------------------------------------------------

@@ -21,16 +21,21 @@ def _keep_columns() -> list[str]:
 
 def process() -> Path:
     """Write ``settings.CLEAN_DATA_FILE`` from the raw export and return its path."""
-    df = pd.read_excel(settings.RAW_DATA_FILE)
+    df = pd.read_csv(
+        settings.RAW_DATA_FILE,
+        dtype={"pageId": str, "adArchiveId": str},
+        encoding=settings.CSV_ENCODING,
+        low_memory=False,
+    )
 
     wanted = _keep_columns()
     missing = [column for column in wanted if column not in df.columns]
     if missing:
         print(f"Skipping {len(missing)} column(s) missing from raw data: {', '.join(missing)}")
 
-    settings.XLSX_DIR.mkdir(parents=True, exist_ok=True)
-    df[[column for column in wanted if column in df.columns]].to_excel(
-        settings.CLEAN_DATA_FILE, index=False
+    settings.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df[[column for column in wanted if column in df.columns]].to_csv(
+        settings.CLEAN_DATA_FILE, index=False, encoding=settings.CSV_ENCODING
     )
     return settings.CLEAN_DATA_FILE
 

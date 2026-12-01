@@ -15,5 +15,5 @@ wheels/
 !.env.example
 
 # Data files (generated, plus local exports)
-xlsx/*.xlsx
-!xlsx/.gitkeep
+data/*.csv
+!data/.gitkeep

@@ -1,4 +1,4 @@
-"""Fetch Meta ads from Apify and store them as xlsx/raw_data.xlsx."""
+"""Fetch Meta ads from Apify and store them as data/raw_data.csv."""
 
 from pathlib import Path
 from typing import Any, Iterable
@@ -58,8 +58,8 @@ def scrape() -> Path:
     if df.empty:
         raise RuntimeError(f"Apify run {run.id} returned no items.")
 
-    settings.XLSX_DIR.mkdir(parents=True, exist_ok=True)
-    df.to_excel(settings.RAW_DATA_FILE, index=False)
+    settings.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    df.to_csv(settings.RAW_DATA_FILE, index=False, encoding=settings.CSV_ENCODING)
     return settings.RAW_DATA_FILE
 
 

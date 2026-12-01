@@ -15,8 +15,10 @@ def _link_columns(df: pd.DataFrame) -> list[str]:
 
 def deduplicate() -> Path:
     """Write ``settings.PAGES_FILE`` from the cleaned data and return its path."""
-    df = pd.read_excel(
-        settings.CLEAN_DATA_FILE, dtype={"pageId": str, "adArchiveId": str}
+    df = pd.read_csv(
+        settings.CLEAN_DATA_FILE,
+        dtype={"pageId": str, "adArchiveId": str},
+        encoding=settings.CSV_ENCODING,
     )
 
     link_cols = _link_columns(df)
@@ -41,8 +43,8 @@ def deduplicate() -> Path:
 
     out["first_ad_start"] = pd.to_datetime(out["first_ad_start"], unit="s")
 
-    settings.XLSX_DIR.mkdir(parents=True, exist_ok=True)
-    out.to_excel(settings.PAGES_FILE, index=False)
+    settings.DATA_DIR.mkdir(parents=True, exist_ok=True)
+    out.to_csv(settings.PAGES_FILE, index=False, encoding=settings.CSV_ENCODING)
     return settings.PAGES_FILE
 
 

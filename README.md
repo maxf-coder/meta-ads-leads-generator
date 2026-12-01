@@ -9,12 +9,12 @@ export and summarise it per advertiser page.
 .
 ├─ .env                  # local config (not committed)
 ├─ .env.example          # config template
-├─ xlsx/                 # all data: raw_data.xlsx, clean_data.xlsx, pages.xlsx
+├─ data/                 # all data: raw_data.csv, clean_data.csv, pages.csv
 └─ src/
    ├─ settings.py        # paths + Apify Actor input
-   ├─ scraping.py        # raw_data.xlsx   (Apify -> xlsx)
-   ├─ processing.py      # clean_data.xlsx (column trimming)
-   ├─ dedup.py           # pages.xlsx      (one row per page)
+   ├─ scraping.py        # raw_data.csv   (Apify -> data)
+   ├─ processing.py      # clean_data.csv (column trimming)
+   ├─ dedup.py           # pages.csv      (one row per page)
    └─ main.py            # runs all three
 ```
 
@@ -29,7 +29,7 @@ uv sync
 
 ```bash
 uv run python -m src.main              # scrape -> clean -> pages
-uv run python -m src.main --skip-scrape  # reuse xlsx/raw_data.xlsx
+uv run python -m src.main --skip-scrape  # reuse data/raw_data.csv
 ```
 
 Each step can also be run on its own, e.g.:
