@@ -8,7 +8,7 @@ from src.apify_runner import run_actor
 
 def scrape() -> Path:
     """Run the ads Actor and write its dataset to ``settings.RAW_DATA_FILE``."""
-    if settings.ONLY_TOTAL:
+    if settings.ADS_INPUT["onlyTotal"]:
         raise RuntimeError(
             "APIFY_ONLY_TOTAL is enabled, but the pipeline needs individual ads. "
             "Set APIFY_ONLY_TOTAL=false."

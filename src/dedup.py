@@ -1,5 +1,6 @@
 """Aggregate cleaned ads into one row per advertiser page."""
 
+from itertools import chain
 from pathlib import Path
 
 import pandas as pd
@@ -7,10 +8,8 @@ import pandas as pd
 from src import settings
 
 
-def _link_columns(df: pd.DataFrame) -> list[str]:
-    fixed = [column for column in ("snapshot/linkUrl", "snapshot/caption") if column in df.columns]
-    creative = [column for column in df.columns if "cards/" in column or "extraLinks" in column]
-    return fixed + creative
+def _unique(values) -> str:
+    return " | ".join(sorted({str(value) for value in values if pd.notna(value)}))
 
 
 def deduplicate() -> Path:
@@ -21,10 +20,14 @@ def deduplicate() -> Path:
         encoding=settings.CSV_ENCODING,
     )
 
-    link_cols = _link_columns(df)
+    link_cols = [
+        column for column in df.columns
+        if column in {"snapshot/linkUrl", "snapshot/caption"}
+        or "cards/" in column
+        or "extraLinks" in column
+    ]
     df["all_links"] = df[link_cols].apply(
-        lambda row: " | ".join(sorted({str(value) for value in row if pd.notna(value)})),
-        axis=1,
+        lambda row: [str(value) for value in row if pd.notna(value)], axis=1
     )
 
     out = df.groupby("pageId").agg(
@@ -35,10 +38,7 @@ def deduplicate() -> Path:
         first_ad_start=("startDate", "min"),
         ads_count=("adArchiveId", "count"),
         ctas=("snapshot/ctaType", lambda s: ", ".join(sorted(set(s.dropna())))),
-        all_links=(
-            "all_links",
-            lambda s: " | ".join(sorted({link for value in s for link in value.split(" | ") if link})),
-        ),
+        all_links=("all_links", lambda s: _unique(chain.from_iterable(s))),
     ).reset_index()
 
     out["first_ad_start"] = pd.to_datetime(out["first_ad_start"], unit="s")

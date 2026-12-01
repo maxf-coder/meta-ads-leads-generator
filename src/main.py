@@ -1,4 +1,4 @@
-"""Entry point for the meta ads pipeline: scrape -> clean -> page summary."""
+"""Entry point for the meta ads pipeline: scrape -> clean -> pages -> shortlist -> details."""
 
 import argparse
 
@@ -11,18 +11,10 @@ from src.select import select_pages
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Scrape Meta ads with Apify, clean the export and summarise it per page."
+        description="Scrape Meta ads with Apify and turn them into a page shortlist."
     )
-    parser.add_argument(
-        "--skip-scrape",
-        action="store_true",
-        help="Reuse the existing raw data file instead of running the Apify ads Actor.",
-    )
-    parser.add_argument(
-        "--skip-pages",
-        action="store_true",
-        help="Skip the Facebook pages details run.",
-    )
+    parser.add_argument("--skip-scrape", action="store_true", help="Reuse raw_data.csv instead of running the ads Actor.")
+    parser.add_argument("--skip-pages", action="store_true", help="Skip the Facebook pages details run.")
     args = parser.parse_args()
 
     if args.skip_scrape:

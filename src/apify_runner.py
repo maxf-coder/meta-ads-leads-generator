@@ -1,6 +1,6 @@
 """Shared Apify plumbing: run an Actor and return its dataset as a flat DataFrame."""
 
-from typing import Any, Iterable
+from typing import Any
 
 import pandas as pd
 from apify_client import ApifyClient
@@ -26,10 +26,6 @@ def flatten(obj: Any, parent: str = "") -> dict[str, Any]:
     return flat
 
 
-def items_to_frame(items: Iterable[dict]) -> pd.DataFrame:
-    return pd.DataFrame([flatten(item) for item in items])
-
-
 def run_actor(actor_id: str, run_input: dict) -> pd.DataFrame:
     """Run an Apify Actor to completion and return its dataset as a flat DataFrame."""
     if not settings.APIFY_TOKEN:
@@ -46,7 +42,8 @@ def run_actor(actor_id: str, run_input: dict) -> pd.DataFrame:
         detail = f" ({run.status_message})" if run.status_message else ""
         raise RuntimeError(f"Apify run {run.id} finished with status {run.status!r}{detail}.")
 
-    df = items_to_frame(client.dataset(run.default_dataset_id).iterate_items())
+    items = client.dataset(run.default_dataset_id).iterate_items()
+    df = pd.DataFrame([flatten(item) for item in items])
     if df.empty:
         raise RuntimeError(f"Apify run {run.id} returned no items.")
     return df

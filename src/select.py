@@ -13,25 +13,18 @@ SOCIAL_DOMAINS = (
     "glovoapp.com", "booking.com", "google.com", "fbgeo",
 )
 
+NON_WEB_SCHEMES = {"mailto", "tel", "sms", "fbgeo"}
+
 
 def _host(link: str) -> str:
     """Return the bare hostname of a link, or "" for non-web links."""
     link = link.strip().lower()
-    if not link:
+    if not link or link.split(":", 1)[0] in NON_WEB_SCHEMES:
         return ""
-
-    if "://" in link:
-        parts = urlsplit(link)
-        if parts.scheme not in ("http", "https"):
-            return ""
-        host = parts.hostname or ""
-    elif link.startswith(("mailto:", "tel:", "sms:")):
+    if "://" in link and not link.startswith(("http://", "https://")):
         return ""
-    else:
-        host = link.split("/", 1)[0]
-
-    host = host.split("@")[-1].split(":")[0].rstrip(".")
-    return host[4:] if host.startswith("www.") else host
+    parsed = urlsplit(link if "://" in link else "//" + link)
+    return (parsed.hostname or "").rstrip(".").removeprefix("www.")
 
 
 def has_site(all_links) -> bool:
