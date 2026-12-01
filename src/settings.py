@@ -25,6 +25,7 @@ CLEAN_DATA_FILE = DATA_DIR / os.getenv("CLEAN_DATA_FILE", "clean_data.csv")
 PAGES_FILE = DATA_DIR / os.getenv("PAGES_FILE", "pages.csv")
 URLS_FILE = DATA_DIR / os.getenv("URLS_FILE", "urls.txt")
 TODO_FILE = DATA_DIR / os.getenv("TODO_FILE", "todo.csv")
+PAGES_VIEW_FILE = DATA_DIR / os.getenv("PAGES_VIEW_FILE", "pages_view.csv")
 
 # utf-8-sig keeps Excel happy with non-ASCII text; pandas reads it back fine.
 CSV_ENCODING = "utf-8-sig"
@@ -47,6 +48,7 @@ LIKES_THRESHOLD = int(os.getenv("LIKES_THRESHOLD", "20000"))
 
 APIFY_TOKEN = os.getenv("APIFY_TOKEN", "").strip()
 APIFY_ACTOR_ID = os.getenv("APIFY_ACTOR_ID", "apify/facebook-ads-scraper")
+APIFY_PAGES_ACTOR_ID = os.getenv("APIFY_PAGES_ACTOR_ID", "4Hv5RhChiaDk6iwad")
 
 
 def _env_bool(name: str, default: bool = False) -> bool:

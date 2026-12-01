@@ -3,6 +3,7 @@
 import argparse
 
 from src.dedup import deduplicate
+from src.pages_view import scrape_pages_view
 from src.processing import process
 from src.scraping import scrape
 from src.select import select_pages
@@ -15,7 +16,12 @@ def main() -> None:
     parser.add_argument(
         "--skip-scrape",
         action="store_true",
-        help="Reuse the existing raw data file instead of running the Apify Actor.",
+        help="Reuse the existing raw data file instead of running the Apify ads Actor.",
+    )
+    parser.add_argument(
+        "--skip-pages",
+        action="store_true",
+        help="Skip the Facebook pages details run.",
     )
     args = parser.parse_args()
 
@@ -30,6 +36,11 @@ def main() -> None:
     urls_file, todo_file = select_pages()
     print(f"Shortlist URLs written to {urls_file}")
     print(f"Shortlist written to {todo_file}")
+
+    if args.skip_pages:
+        print("Skipping the pages details run.")
+    else:
+        print(f"Pages view written to {scrape_pages_view()}")
 
 
 if __name__ == "__main__":
