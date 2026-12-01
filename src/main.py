@@ -1,0 +1,31 @@
+"""Entry point for the meta ads pipeline: scrape -> clean -> page summary."""
+
+import argparse
+
+from src.dedup import deduplicate
+from src.processing import process
+from src.scraping import scrape
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(
+        description="Scrape Meta ads with Apify, clean the export and summarise it per page."
+    )
+    parser.add_argument(
+        "--skip-scrape",
+        action="store_true",
+        help="Reuse the existing raw data file instead of running the Apify Actor.",
+    )
+    args = parser.parse_args()
+
+    if args.skip_scrape:
+        print("Skipping the Apify scrape, using the existing raw data.")
+    else:
+        print(f"Raw data written to {scrape()}")
+
+    print(f"Cleaned data written to {process()}")
+    print(f"Page summary written to {deduplicate()}")
+
+
+if __name__ == "__main__":
+    main()
