@@ -5,6 +5,7 @@ import argparse
 from src.dedup import deduplicate
 from src.pages_view import scrape_pages_view
 from src.processing import process
+from src.results import build_results
 from src.scraping import scrape
 from src.select import select_pages
 
@@ -33,6 +34,8 @@ def main() -> None:
         print("Skipping the pages details run.")
     else:
         print(f"Pages view written to {scrape_pages_view()}")
+
+    print(f"Results written to {build_results()}")
 
 
 if __name__ == "__main__":

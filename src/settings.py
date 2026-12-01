@@ -35,6 +35,7 @@ PAGES_FILE = DATA_DIR / _env("PAGES_FILE", "pages.csv")
 URLS_FILE = DATA_DIR / _env("URLS_FILE", "urls.txt")
 TODO_FILE = DATA_DIR / _env("TODO_FILE", "todo.csv")
 PAGES_VIEW_FILE = DATA_DIR / _env("PAGES_VIEW_FILE", "pages_view.csv")
+RESULTS_FILE = DATA_DIR / _env("RESULTS_FILE", "results.csv")
 
 # utf-8-sig keeps Excel happy with non-ASCII text; pandas reads it back fine.
 CSV_ENCODING = "utf-8-sig"

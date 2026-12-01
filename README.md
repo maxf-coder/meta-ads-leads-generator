@@ -18,6 +18,7 @@ export and summarise it per advertiser page.
    ├─ dedup.py           # pages.csv      (one row per page)
    ├─ select.py          # urls.txt + todo.csv (pages without a website)
    ├─ pages_view.py      # pages_view.csv (details of the shortlisted pages)
+   ├─ results.py         # results.csv    (trimmed one-row-per-page view)
    └─ main.py            # runs all of them
 ```
 
@@ -46,4 +47,5 @@ uv run python -m src.processing
 uv run python -m src.dedup
 uv run python -m src.select
 uv run python -m src.pages_view
+uv run python -m src.results
 ```
