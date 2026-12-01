@@ -23,7 +23,12 @@ def scrape_pages_view() -> Path:
             f"{settings.URLS_FILE} is empty. Run the select step first (python -m src.select)."
         )
 
-    df = run_actor(settings.APIFY_PAGES_ACTOR_ID, {"startUrls": [{"url": url} for url in urls]})
+    df = run_actor(
+        settings.APIFY_PAGES_ACTOR_ID,
+        {"startUrls": [{"url": url} for url in urls]},
+        settings.APIFY_PAGES_TOKEN,
+        "APIFY_PAGES_TOKEN",
+    )
 
     settings.DATA_DIR.mkdir(parents=True, exist_ok=True)
     df.to_csv(settings.PAGES_VIEW_FILE, index=False, encoding=settings.CSV_ENCODING)

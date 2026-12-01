@@ -28,6 +28,9 @@ cp .env.example .env   # then fill in APIFY_TOKEN
 uv sync
 ```
 
+`APIFY_TOKEN` pays for the ads Actor, `APIFY_PAGES_TOKEN` for the pages Actor. Leave
+`APIFY_PAGES_TOKEN` empty to use the same token for both.
+
 ## Run
 
 ```bash

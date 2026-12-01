@@ -26,14 +26,18 @@ def flatten(obj: Any, parent: str = "") -> dict[str, Any]:
     return flat
 
 
-def run_actor(actor_id: str, run_input: dict) -> pd.DataFrame:
+def run_actor(
+    actor_id: str,
+    run_input: dict,
+    token: str | None = None,
+    token_name: str = "APIFY_TOKEN",
+) -> pd.DataFrame:
     """Run an Apify Actor to completion and return its dataset as a flat DataFrame."""
-    if not settings.APIFY_TOKEN:
-        raise RuntimeError(
-            "APIFY_TOKEN is not set. Add your Apify API token to .env first."
-        )
+    token = token or settings.APIFY_TOKEN
+    if not token:
+        raise RuntimeError(f"{token_name} is not set. Add your Apify API token to .env first.")
 
-    client = ApifyClient(settings.APIFY_TOKEN)
+    client = ApifyClient(token)
     run = client.actor(actor_id).call(run_input=run_input)
 
     if run is None:
